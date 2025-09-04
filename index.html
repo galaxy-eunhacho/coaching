@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy 영어 코칭 - Your Smile Speaks</title>
+    
+    <!-- Pretendard 폰트 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    
+    <style>
+        /* 리셋 및 기본 설정 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Pretendard';
+            background-color: #faf8f5;
+            color: #2d3748;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 컨테이너 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 섹션 기본 스타일 */
+        .section {
+            padding: 80px 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f3f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-logo {
+            max-width: 300px;
+            max-height: 300px;
+            width: auto;
+            height: auto;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-emoji {
+            font-size: 64px;
+            margin-bottom: 20px;
+            display: block;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            color: #6c5ce7;
+            margin-bottom: 16px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            color: #4a5568;
+            margin-bottom: 32px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: #718096;
+            line-height: 1.7;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .hero-description p {
+            margin-bottom: 8px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            color: #c5b3ff;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+
+        /* 애니메이션 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            background-color: #ffffff;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 16px;
+            color: #2d3748;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            color: #4a5568;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .philosophy-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .philosophy-text {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 48px;
+            color: #4a5568;
+        }
+
+        .philosophy-text p {
+            margin-bottom: 12px;
+        }
+
+        /* Formula Box */
+        .formula-box {
+            background: linear-gradient(135deg, #6c5ce7, #8b7fd9);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            margin: 48px 0;
+            box-shadow: 0 8px 32px rgba(108, 92, 231, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .formula-box:hover {
+            transform: translateY(-4px);
+        }
+
+        .formula-main {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .formula-sub {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e8e6e3;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #6c5ce7;
+            margin-bottom: 8px;
+        }
+
+        .card-text-en {
+            font-style: italic;
+            color: #4a5568;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .card-text-ko {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        /* Bridge Section */
+        .bridge {
+            background-color: #f5f3f0;
+        }
+
+        .bridge-question {
+            font-size: 30px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .bridge-answer {
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 12px;
+            max-width: 800px;
+            margin: 0 auto 48px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .bridge-answer p {
+            margin-bottom: 16px;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .pdc-preview {
+            background: #6c5ce7;
+            color: white;
+            padding: 24px;
+            border-radius: 8px;
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        .pdc-preview h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .pdc-preview p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        /* Method Section */
+        .method {
+            background-color: #ffffff;
+        }
+
+        .method-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .method-title-en {
+            font-size: 20px;
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+
+        .method-title h2 {
+            font-size: 40px;
+            color: #6c5ce7;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        /* PDC 시각화 - 삼각형 구조 */
+        .pdc-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 64px 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pdc-center {
+            background: linear-gradient(135deg, #6c5ce7, #8b7fd9);
+            color: white;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 32px;
+            box-shadow: 0 8px 24px rgba(108, 92, 231, 0.3);
+        }
+
+        .pdc-elements {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            gap: 24px;
+        }
+
+        .pdc-element {
+            flex: 1;
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #c5b3ff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .pdc-element:hover {
+            transform: translateY(-4px);
+            border-color: #6c5ce7;
+            box-shadow: 0 8px 24px rgba(108, 92, 231, 0.2);
+        }
+
+        .pdc-element h3 {
+            color: #6c5ce7;
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .pdc-element p {
+            font-size: 14px;
+            color: #4a5568;
+            line-height: 1.4;
+        }
+
+        /* Synergy Section */
+        .synergy {
+            background-color: #f5f3f0;
+        }
+
+        .synergy-flow {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .flow-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 32px 0;
+            gap: 16px;
+        }
+
+        .flow-step {
+            background: #ffffff;
+            padding: 16px 24px;
+            border-radius: 8px;
+            border: 2px solid #c5b3ff;
+            font-weight: 500;
+            flex: 1;
+            max-width: 200px;
+            text-align: center;
+        }
+
+        .flow-arrow {
+            font-size: 24px;
+            color: #6c5ce7;
+            font-weight: bold;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #6c5ce7 0%, #8b7fd9 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 40px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .cta-subtitle {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #6c5ce7;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3);
+            color: #8b7fd9;
+        }
+
+        /* 스크롤 애니메이션 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-subtitle {
+                font-size: 20px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .bridge-question {
+                font-size: 24px;
+            }
+
+            .cta-title {
+                font-size: 32px;
+            }
+
+            .pdc-elements {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .flow-item {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <img src="GAL Coaching Logo.png" alt="GAL English Coaching Logo" class="hero-logo" />
+                <h1 class="hero-title">Your Smile Speaks</h1>
+                <p class="hero-subtitle">미소 하나로, 당신의 영어가 깨어납니다</p>
+                <div class="hero-description">
+                    <p>원어민처럼 완벽한 영어? 그런 건 없습니다.</p>
+                    <p>진짜 소통은 완벽함이 아닌 진심에서 시작됩니다.</p>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="section philosophy">
+        <div class="container">
+            <div class="philosophy-content fade-in">
+                <h2 class="section-title">Galaxy의 코칭 철학</h2>
+                <p class="section-subtitle">완벽하지 않아도 완벽할 수 있습니다</p>
+                
+                <div class="philosophy-text">
+                    <p>많은 한국인들이 '원어민처럼' 말하려고 애쓰지만, 사실 원어민도 실수를 합니다.</p>
+                    <p>완벽한 영어란 존재하지 않습니다. 중요한 것은 자신감과 친절함입니다.</p>
+                    <p>상대를 이해하려는 마음, 소통하려는 진심 - 이 모든 것이 당신의 미소에서 시작됩니다.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="formula-main">Smile = Confidence + Kindness</div>
+                    <div class="formula-sub">영어 실력이 아닌, 소통 능력을 키우는 공식</div>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <span class="card-icon">😊</span>
+                        <h3 class="card-title">Smile</h3>
+                        <p class="card-text-en">By simply smiling, you can be confident and kind</p>
+                        <p class="card-text-ko">미소는 모든 언어의 벽을 넘는 가장 강력한 소통 도구입니다</p>
+                    </div>
+                    
+                    <div class="card">
+                        <span class="card-icon">💪</span>
+                        <h3 class="card-title">Confidence</h3>
+                        <p class="card-text-en">You can be perfect by not being perfect</p>
+                        <p class="card-text-ko">실수를 두려워하지 않을 때 진정한 자신감이 생깁니다</p>
+                    </div>
+                    
+                    <div class="card">
+                        <span class="card-icon">🤝</span>
+                        <h3 class="card-title">Kindness</h3>
+                        <p class="card-text-en">You can be kind to everybody by being kind to yourself first</p>
+                        <p class="card-text-ko">자신에게 관대할 때 타인과의 소통도 부드러워집니다</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bridge Section -->
+    <section class="section bridge">
+        <div class="container">
+            <div class="fade-in">
+                <h2 class="bridge-question">그렇다면, 어떻게 공부해야 할까요?</h2>
+                
+                <div class="bridge-answer">
+                    <p>영어로 말하면서 편하게 웃을 수 있는 공부법을 알려드리겠습니다.</p>
+                    <p>완벽한 문법, 고급 어휘를 한 번에 마스터하려 하지 마세요.</p>
+                    <p>지금 당신이 할 수 있는 것부터 시작합니다.</p>
+                    <p>작은 요소들을 효율적으로 연결하면 놀라운 시너지가 생깁니다.</p>
+                    
+                    <div class="pdc-preview">
+                        <h3>PDC Method</h3>
+                        <p>발음 • 받아쓰기 • 연어표현이 만드는 완벽한 순환</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Method Section -->
+    <section class="section method">
+        <div class="container">
+            <div class="fade-in">
+                <div class="method-title">
+                    <div class="method-title-en">Pronunciation · Dictation · Collocation</div>
+                    <h2>PDC Method</h2>
+                    <p class="section-subtitle">세 가지 핵심이 만들어내는 완벽한 순환 학습</p>
+                </div>
+
+                <div class="pdc-container">
+                    <div class="pdc-center">
+                        <div>PDC</div>
+                        <div>순환학습</div>
+                    </div>
+                    
+                    <div class="pdc-elements">
+                        <div class="pdc-element" onclick="showInfo('Pronunciation', '소리를 정확히 내면 들리는 소리가 달라집니다. 올바른 발음이 청취 능력 향상의 출발점입니다.')">
+                            <h3>Pronunciation</h3>
+                            <p>소리를 정확히 내면 들리는 소리가 달라집니다</p>
+                        </div>
+                        
+                        <div class="pdc-element" onclick="showInfo('Dictation', '원어민 발음을 받아쓰며 리듬을 귀로 체득합니다. 아, 이렇게 들려야 맞는구나를 깨닫는 과정입니다.')">
+                            <h3>Dictation</h3>
+                            <p>원어민 발음을 받아쓰며 리듬을 귀로 체득합니다</p>
+                        </div>
+                        
+                        <div class="pdc-element" onclick="showInfo('Collocation', '자연스러운 표현으로 매끄러운 말하기를 실현합니다. 단어의 자연스러운 조합을 익혀 유창성을 확보합니다.')">
+                            <h3>Collocation</h3>
+                            <p>자연스러운 표현으로 매끄러운 말하기를 실현합니다</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Synergy Section -->
+    <section class="section synergy">
+        <div class="container">
+            <div class="fade-in">
+                <h2 class="section-title">PDC 순환 구조의 시너지</h2>
+                <p class="section-subtitle">세 요소가 서로 연결되어 짧은 시간 안에 자신감 있는 말하기를 실현합니다</p>
+                
+                <div class="synergy-flow">
+                    <div class="flow-item">
+                        <div class="flow-step">발음 교정</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">받아쓰기가 쉬워짐</div>
+                    </div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-step">받아쓰기 훈련</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">자연스러운 표현 습득</div>
+                    </div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-step">연어 표현</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">발음이 자연스러워짐</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta">
+        <div class="container">
+            <div class="fade-in">
+                <h2 class="cta-title">지금 시작하세요</h2>
+                <p class="cta-subtitle">미소와 함께, 당신의 영어가 시작됩니다</p>
+                <button class="btn-primary" onclick="showConsultation()">무료 상담 신청하기</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 스크롤 애니메이션
+        function handleScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            const windowHeight = window.innerHeight;
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('show');
+                }
+            });
+        }
+
+        // 스크롤 인디케이터 클릭
+        document.querySelector('.scroll-indicator').addEventListener('click', function() {
+            document.querySelector('.philosophy').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+
+        // PDC 요소 정보 표시
+        function showInfo(title, description) {
+            alert(`${title}\n\n${description}`);
+        }
+
+        // 상담 신청 버튼
+        function showConsultation() {
+            alert('무료 상담 신청\n\n실제 서비스에서는 상담 신청 폼으로 연결됩니다!\n\n📧 문의: contact@galaxy-coaching.com\n📱 전화: 010-1234-5678');
+        }
+
+        // 이벤트 리스너
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('load', handleScroll);
+
+        // 부드러운 스크롤 설정
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>
